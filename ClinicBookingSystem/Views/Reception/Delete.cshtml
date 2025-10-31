@@ -1,0 +1,80 @@
+﻿@model ClinicBookingSystem.ViewModels.Reception.AppointmentRowVM
+@{
+    ViewBag.Title = "Xóa lịch hẹn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-danger mb-4">🗑 Xóa lịch hẹn</h2>
+
+    <div class="alert alert-warning rounded-3 mb-4">
+        <i class="fa-solid fa-exclamation-triangle me-2"></i>
+        <p class="mb-0">Bạn có chắc chắn muốn xóa lịch hẹn sau đây không?</p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm border rounded-4">
+            <tbody>
+                <tr>
+                    <th class="fw-semibold bg-light"><i class="fa-solid fa-user-doctor me-1"></i>Bác sĩ</th>
+                    <td>@Model.DoctorName</td>
+                </tr>
+                <tr>
+                    <th class="fw-semibold bg-light"><i class="fa-solid fa-user me-1"></i>Bệnh nhân</th>
+                    <td>@Model.PatientName</td>
+                </tr>
+                <tr>
+                    <th class="fw-semibold bg-light"><i class="fa-solid fa-calendar-day me-1"></i>Ngày giờ</th>
+                    <td>@Model.AppointmentDate.ToString("dd/MM/yyyy HH:mm") (@Model.TimeSlot)</td>
+                </tr>
+                <tr>
+                    <th class="fw-semibold bg-light"><i class="fa-solid fa-info-circle me-1"></i>Trạng thái</th>
+                    <td>@Model.Status</td>
+                </tr>
+                <tr>
+                    <th class="fw-semibold bg-light"><i class="fa-solid fa-sticky-note me-1"></i>Ghi chú</th>
+                    <td>@Model.Note</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    @using (Html.BeginForm("DeleteConfirmed", "Reception", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("id", Model.Id)
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-danger btn-lg rounded-pill px-4 py-2 fw-semibold">
+                <i class="fa-solid fa-trash me-1"></i>Xóa
+            </button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-2 ms-2 fw-semibold">
+                <i class="fa-solid fa-times me-1"></i>Hủy
+            </a>
+        </div>
+    }
+</div>
+<style>
+    .card {
+        transition: transform 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        color: white;
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+    }
+</style>

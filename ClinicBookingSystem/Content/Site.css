@@ -1,0 +1,25 @@
+﻿:root {
+    --primary: #0d6efd;
+    --brand-green: #06b48a;
+}
+
+.btn-primary {
+    border-radius: 12px;
+}
+
+.card {
+    border-radius: 16px;
+}
+
+#booking-widget .form-select, #booking-widget .form-control {
+    border-radius: 12px;
+}
+
+.badge-availability {
+    font-size: .8rem;
+}
+
+.doctor-card img {
+    object-fit: cover;
+    height: 160px;
+}

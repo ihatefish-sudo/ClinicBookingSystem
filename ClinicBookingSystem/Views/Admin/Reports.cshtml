@@ -1,0 +1,92 @@
+﻿@model ClinicBookingSystem.ViewModels.Admin.AdminReportVM
+@{
+    ViewBag.Title = "Báo cáo thống kê";
+}
+
+<h2 class="text-center mb-4">📊 Báo cáo & Thống kê</h2>
+
+<!-- Stats Cards -->
+<div class="row text-center g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card p-4 bg-light border-0 shadow-sm rounded-4 h-100">
+            <i class="fa-solid fa-calendar-check fa-2x text-primary mb-2"></i>
+            <h5 class="fw-semibold">Tổng số lịch</h5>
+            <h3 class="text-primary">@Model.TotalAppointments</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 bg-light border-0 shadow-sm rounded-4 h-100">
+            <i class="fa-solid fa-check-circle fa-2x text-success mb-2"></i>
+            <h5 class="fw-semibold">Hoàn thành</h5>
+            <h3 class="text-success">@Model.CompletedAppointments</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 bg-light border-0 shadow-sm rounded-4 h-100">
+            <i class="fa-solid fa-times-circle fa-2x text-danger mb-2"></i>
+            <h5 class="fw-semibold">Bị hủy</h5>
+            <h3 class="text-danger">@Model.CanceledAppointments</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 bg-light border-0 shadow-sm rounded-4 h-100">
+            <i class="fa-solid fa-dollar-sign fa-2x text-primary mb-2"></i>
+            <h5 class="fw-semibold">Doanh thu tháng</h5>
+            <h3 class="text-primary">@Model.RevenueThisMonth.ToString("C0")</h3>
+        </div>
+    </div>
+</div>
+
+<hr class="my-4" />
+
+<!-- Time-based Stats -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-4">
+        <h4 class="fw-bold text-dark mb-4">
+            <i class="fa-solid fa-calendar-alt text-primary me-2"></i>Theo thời gian
+        </h4>
+        <ul class="list-unstyled">
+            <li class="mb-2"><i class="fa-solid fa-calendar-day text-secondary me-2"></i>Hôm nay: @Model.AppointmentsToday lịch – @Model.RevenueToday.ToString("C0")</li>
+            <li class="mb-2"><i class="fa-solid fa-calendar-week text-secondary me-2"></i>Tuần này: @Model.AppointmentsThisWeek lịch – @Model.RevenueThisWeek.ToString("C0")</li>
+            <li><i class="fa-solid fa-calendar-alt text-secondary me-2"></i>Tháng này: @Model.AppointmentsThisMonth lịch – @Model.RevenueThisMonth.ToString("C0")</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Chart -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+        <h4 class="fw-bold text-dark mb-4">
+            <i class="fa-solid fa-chart-line text-primary me-2"></i>Biểu đồ 7 ngày gần nhất
+        </h4>
+        <canvas id="chart" height="100"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const labels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ChartData.Select(x => x.Label)));
+        const counts = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ChartData.Select(x => x.AppointmentCount)));
+        const revenues = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ChartData.Select(x => x.Revenue)));
+
+        new Chart(document.getElementById('chart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Số lịch',
+                        data: counts,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                    },
+                    {
+                        label: 'Doanh thu',
+                        data: revenues,
+                        backgroundColor: 'rgba(75, 192, 192, 0.6)'
+                    }
+                ]
+            }
+        });
+    </script>
+}

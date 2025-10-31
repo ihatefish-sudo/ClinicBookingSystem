@@ -1,0 +1,97 @@
+﻿@model ClinicBookingSystem.ViewModels.ServiceDetailVM
+@{
+    ViewBag.Title = Model.ServiceName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #b7eef7;
+    }
+    .description p {
+        line-height: 1.6;
+        color: #555;
+    }
+    .card-img-top {
+        transition: transform 0.3s ease;
+    }
+    .card:hover .card-img-top {
+        transform: scale(1.05);
+    }
+    .btn-outline-primary:hover {
+        background-color: #007bff;
+        color: white;
+    }
+</style>
+
+<div class="container my-5">
+    <!-- Service Title -->
+    <div class="row">
+        <div class="col-12">
+            <h1 class="fw-bold text-primary mb-4">@Model.ServiceName</h1>
+        </div>
+    </div>
+
+    <!-- Service Image (Banner Style) -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <img src="@Model.ImageUrl" class="img-fluid w-100 rounded shadow" style="max-height: 400px; object-fit: cover;" alt="@Model.ServiceName" />
+        </div>
+    </div>
+
+    <!-- Service Details -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 rounded-4 p-4">
+                <h3 class="fw-bold text-dark mb-3">Thông tin gói khám</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="text-muted mb-2"><i class="fa-solid fa-stethoscope me-2"></i><strong>Chuyên khoa:</strong> @Model.SpecialtyName</p>
+                        <p class="text-muted mb-2"><i class="fa-regular fa-clock me-2"></i><strong>Thời lượng:</strong> @Model.DurationMinutes phút</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <h4 class="text-danger fw-bold mb-3">@Model.Fee.ToString("N0")đ</h4>
+                        <a href="@Url.Action("Index", "Booking", new { serviceId = Model.ServiceID })" class="btn btn-primary btn-lg">Đặt khám ngay</a>
+                    </div>
+                </div>
+                <hr />
+                <div class="description">
+                    <h5 class="fw-bold mb-3">Mô tả chi tiết</h5>
+                    <p class="lead">@Model.Description</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar (Optional, for contact or additional info) -->
+        <div class="col-lg-4">
+            <div class="card shadow border-0 rounded-4 p-4">
+                <h5 class="fw-bold text-dark mb-3">Liên hệ tư vấn</h5>
+                <p><i class="fa-solid fa-phone me-2"></i>Hotline: 1900-xxxx</p>
+                <p><i class="fa-solid fa-envelope me-2"></i>Email: info@clinic.com</p>
+                <p><i class="fa-solid fa-map-marker-alt me-2"></i>Địa chỉ: Phòng khám GITCHEE</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Services -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="fw-bold text-primary mb-4">Dịch vụ liên quan</h3>
+            <div class="row">
+                @foreach (var s in Model.RelatedServices)
+                {
+                    <div class="col-md-3 mb-4">
+                        <div class="card shadow-sm border-0 h-100 text-center overflow-hidden rounded-3">
+                            <img src="@s.ImageUrl" class="card-img-top" style="height: 180px; object-fit: cover;" alt="@s.ServiceName" />
+                            <div class="card-body d-flex flex-column">
+                                <h6 class="fw-bold mb-2">@s.ServiceName</h6>
+                                <p class="text-danger small mb-3">@s.Fee.ToString("N0")đ</p>
+                                <a href="@Url.Action("Details", "Service", new { id = s.ServiceID })" class="btn btn-outline-primary btn-sm mt-auto">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

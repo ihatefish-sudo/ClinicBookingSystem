@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3bbadabdd77a418cbc8ac560640e6b12" Name="Diagram1">
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Appointment" Width="1.5" PointX="7.5" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.AuditLog" Width="1.5" PointX="5.25" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Doctor" Width="1.5" PointX="5.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Patient" Width="1.5" PointX="5.25" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Promotion" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Report" Width="1.5" PointX="5.25" PointY="20" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Role" Width="1.5" PointX="0.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Schedule" Width="1.5" PointX="7.5" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Service" Width="1.5" PointX="5.25" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.Specialty" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.sysdiagram" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClinicBookingDBModel.User" Width="1.5" PointX="3" PointY="7.875" IsExpanded="true" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Appointme__Creat__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Appointme__Docto__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Appointme__Patie__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Appointme__Sched__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Appointme__Servi__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__AuditLogs__UserI__74AE54BC" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Doctors__Special__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Doctors__UserID__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Schedules__Docto__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Patients__UserID__412EB0B6" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Reports__Generat__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="ClinicBookingDBModel.FK__Users__RoleID__3B75D760" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

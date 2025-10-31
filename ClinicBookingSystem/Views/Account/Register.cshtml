@@ -1,0 +1,232 @@
+﻿@model ClinicBookingSystem.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fc;
+        }
+
+        .register-container {
+            display: flex;
+            height: calc(100vh - var(--navbar-height, 60px));
+            margin-top: 0 !important;
+        }
+
+        .register-left {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fc;
+            padding: 40px;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .register-logo {
+            font-size: 38px;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            height: 45px;
+            font-size: 15px;
+            border-radius: 8px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+            .password-wrapper .form-control {
+                padding-right: 45px; /* Chừa đủ khoảng trống cho icon */
+                height: 45px;
+                line-height: 45px;
+                font-size: 15px;
+                border-radius: 8px;
+            }
+
+        .toggle-password {
+            position: absolute;
+            top: 70%;
+            right: 12px;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 18px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+            .toggle-password i {
+                pointer-events: none;
+            }
+
+            .toggle-password:hover {
+                color: #007bff;
+            }
+
+        .btn-primary {
+            background-color: #2196f3;
+            border: none;
+            font-weight: 600;
+            height: 45px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                background-color: #0d6efd;
+                transform: translateY(-2px);
+            }
+
+        .register-right {
+            flex: 1.2;
+            background: url('/Content/images/banner/banner_7.jpg') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        @@media (max-width: 992px) {
+            html, body {
+                overflow-y: auto;
+            }
+
+            .register-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .register-right {
+                display: none;
+            }
+        }
+    </style>
+}
+
+<div class="register-container">
+    <!-- LEFT SIDE -->
+    <div class="register-left">
+        <div class="register-box">
+            <div class="register-logo">ĐĂNG KÍ TÀI KHOẢN</div>
+
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger text-start small mb-2" })
+
+                <div class="mb-3 text-start">
+                    @Html.LabelFor(m => m.Username, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Nhập tên đăng nhập..." })
+                    @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3 text-start">
+                    @Html.LabelFor(m => m.FullName, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.FullName, new { @class = "form-control", placeholder = "Nhập họ và tên..." })
+                    @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3 text-start">
+                    @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Nhập email..." })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3 text-start">
+                    @Html.LabelFor(m => m.Phone, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.Phone, new { @class = "form-control", placeholder = "Nhập số điện thoại..." })
+                    @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger small" })
+                </div>
+
+                <!-- ✅ Ô MẬT KHẨU -->
+        <div class="mb-3 text-start password-wrapper position-relative">
+            @Html.LabelFor(m => m.Password, new { @class = "form-label fw-semibold" })
+            @Html.PasswordFor(m => m.Password, new
+            {
+                @class = "form-control",
+                placeholder = "Tối thiểu 10 ký tự, có 1 chữ hoa & 1 ký tự đặc biệt",
+                id = "password"
+            })
+            <button type="button" class="toggle-password" data-target="password">
+                <i class="fa fa-eye"></i>
+            </button>
+            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small" })
+        </div>
+
+                <!-- ✅ Ô XÁC NHẬN MẬT KHẨU -->
+                <div class="mb-3 text-start password-wrapper">
+                    @Html.LabelFor(m => m.ConfirmPassword, new { @class = "form-label fw-semibold" })
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", placeholder = "Xác nhận mật khẩu...", id = "confirmPassword" })
+                    <button type="button" class="toggle-password" data-target="confirmPassword">
+                        <i class="fa fa-eye"></i>
+                    </button>
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger small" })
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">Đăng ký</button>
+            }
+
+            <p class="small text-muted mt-3">
+                Đã có tài khoản?
+                @Html.ActionLink("Đăng nhập ngay", "Login", "Account")
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="register-right"></div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggles = document.querySelectorAll(".toggle-password");
+
+            toggles.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const targetId = this.getAttribute("data-target");
+                    const input = document.getElementById(targetId);
+                    const icon = this.querySelector("i");
+
+                    if (input.type === "password") {
+                        input.type = "text";
+                        icon.classList.remove("fa-eye");
+                        icon.classList.add("fa-eye-slash");
+                    } else {
+                        input.type = "password";
+                        icon.classList.remove("fa-eye-slash");
+                        icon.classList.add("fa-eye");
+                    }
+                });
+            });
+        });
+    </script>
+}

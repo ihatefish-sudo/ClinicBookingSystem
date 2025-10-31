@@ -1,0 +1,26 @@
+﻿@model ClinicBookingSystem.ViewModels.Admin.AdminLockUserVM
+
+@{
+    ViewBag.Title = "Khóa tài khoản";
+}
+
+<div class="card border-0 shadow rounded-4">
+    <div class="card-body p-4">
+        <div class="alert alert-warning rounded-3 mb-4">
+            <i class="fa-solid fa-exclamation-triangle me-2"></i>
+            Bạn có chắc chắn muốn <strong>khóa</strong> tài khoản của người dùng
+            <strong>@Model.FullName (@Model.Username)</strong>?
+        </div>
+
+        @using (Html.BeginForm("LockUserConfirmed", "Admin", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.UserID)
+
+            <button type="submit" class="btn btn-danger btn-lg rounded-pill px-4 py-2">
+                <i class="fa-solid fa-lock me-1"></i> Xác nhận khóa
+            </button>
+            @Html.ActionLink("Hủy", "Users", null, new { @class = "btn btn-outline-secondary btn-lg rounded-pill px-4 py-2 ms-2" })
+        }
+    </div>
+</div>

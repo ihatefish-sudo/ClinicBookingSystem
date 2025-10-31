@@ -1,0 +1,58 @@
+﻿@model ClinicBookingSystem.ViewModels.Admin.PromotionVM
+@{
+    ViewBag.Title = "Chỉnh sửa khuyến mãi";
+}
+
+<div class="card border-0 shadow rounded-4">
+    <div class="card-body p-4">
+        @using (Html.BeginForm("EditPromotion", "Admin", FormMethod.Post, new { @class = "row g-3" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.PromotionID)
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Code, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.Code, new { @class = "form-control rounded-pill", placeholder = "Nhập mã khuyến mãi..." })
+                @Html.ValidationMessageFor(m => m.Code, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.DiscountPercent, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.DiscountPercent, new { @class = "form-control rounded-pill", placeholder = "Nhập % giảm giá..." })
+                @Html.ValidationMessageFor(m => m.DiscountPercent, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="col-12">
+                @Html.LabelFor(m => m.Description, new { @class = "form-label fw-semibold" })
+                @Html.TextAreaFor(m => m.Description, new { @class = "form-control rounded-3", rows = 3, placeholder = "Mô tả khuyến mãi..." })
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.StartDate, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new { @class = "form-control rounded-pill", type = "date" })
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.EndDate, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new { @class = "form-control rounded-pill", type = "date" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Trạng thái</label>
+                <div class="form-check form-switch">
+                    @Html.CheckBoxFor(m => m.IsActive, new { @class = "form-check-input", role = "switch" })
+                    <label class="form-check-label">Hoạt động</label>
+                </div>
+            </div>
+
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 py-2">
+                    <i class="fa-solid fa-save me-1"></i> Lưu thay đổi
+                </button>
+                <a href="@Url.Action("Promotions", "Admin")" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-2 ms-2">
+                    <i class="fa-solid fa-rotate-left me-1"></i> Quay lại
+                </a>
+            </div>
+        }
+    </div>
+</div>

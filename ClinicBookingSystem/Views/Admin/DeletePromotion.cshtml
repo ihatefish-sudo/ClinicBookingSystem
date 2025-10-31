@@ -1,0 +1,58 @@
+﻿@model ClinicBookingSystem.ViewModels.Admin.PromotionVM
+@{
+    ViewBag.Title = "Xóa khuyến mãi";
+}
+
+<h2 class="h4 fw-bold mb-4 text-danger">
+    <i class="fa-solid fa-trash-can me-2"></i>Xóa khuyến mãi
+</h2>
+
+<div class="alert alert-warning">
+    <i class="fa-solid fa-triangle-exclamation me-2"></i>
+    Bạn có chắc chắn muốn xóa chương trình khuyến mãi sau không?
+</div>
+
+<div class="card shadow-sm border-0 rounded-3 mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Mã khuyến mãi</dt>
+            <dd class="col-sm-9">@Model.Code</dd>
+
+            <dt class="col-sm-3">Mô tả</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+
+            <dt class="col-sm-3">% giảm giá</dt>
+            <dd class="col-sm-9">@Model.DiscountPercent%</dd>
+
+            <dt class="col-sm-3">Thời gian</dt>
+            <dd class="col-sm-9">@Model.StartDate.ToString("dd/MM/yyyy") - @Model.EndDate.ToString("dd/MM/yyyy")</dd>
+
+            <dt class="col-sm-3">Trạng thái</dt>
+            <dd class="col-sm-9">
+                @if (Model.IsActive)
+                {
+                    <span class="badge bg-success">Hoạt động</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Ngừng</span>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>
+
+@using (Html.BeginForm("DeletePromotionConfirmed", "Admin", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.PromotionID)
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-danger px-4">
+            <i class="fa-solid fa-trash-can me-1"></i> Xóa
+        </button>
+        <a href="@Url.Action("Promotions", "Admin")" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-rotate-left me-1"></i> Hủy
+        </a>
+    </div>
+}

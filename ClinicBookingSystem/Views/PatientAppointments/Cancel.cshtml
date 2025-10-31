@@ -1,0 +1,18 @@
+﻿@{
+    ViewBag.Title = "Xác nhận hủy lịch hẹn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0 p-4 text-center">
+        <h3 class="text-danger fw-bold mb-4">Bạn có chắc muốn hủy lịch hẹn này không?</h3>
+        @using (Html.BeginForm("CancelConfirmed", "PatientAppointments", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("id", (object)ViewBag.AppointmentID)
+
+            <button type="submit" class="btn btn-danger px-4 me-2">Hủy lịch</button>
+            <a href="@Url.Action("Index", "PatientAppointments")" class="btn btn-secondary px-4">Quay lại</a>
+        }
+    </div>
+</div>

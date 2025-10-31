@@ -1,0 +1,88 @@
+﻿@model ClinicBookingSystem.ViewModels.Reception.AppointmentFormVM
+@{
+    ViewBag.Title = "Chỉnh sửa lịch hẹn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-warning mb-4">✏️ Chỉnh sửa lịch hẹn</h2>
+
+    @using (Html.BeginForm("Edit", "Reception", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.AppointmentID)
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Bệnh nhân</label>
+                @Html.DropDownListFor(m => m.PatientID, (IEnumerable<SelectListItem>)ViewBag.Patients, "-- Chọn bệnh nhân --", new { @class = "form-select rounded-pill" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Bác sĩ</label>
+                @Html.DropDownListFor(m => m.DoctorID, (IEnumerable<SelectListItem>)ViewBag.Doctors, "-- Chọn bác sĩ --", new { @class = "form-select rounded-pill" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Dịch vụ</label>
+                @Html.DropDownListFor(m => m.ServiceID, (IEnumerable<SelectListItem>)ViewBag.Services,
+      "-- Chọn dịch vụ --", new { @class = "form-select rounded-pill", id = "ServiceID" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Ngày hẹn</label>
+                @Html.TextBoxFor(m => m.AppointmentDate, "{0:yyyy-MM-dd}", new { @class = "form-control rounded-pill", type = "date" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Khung giờ</label>
+                @Html.TextBoxFor(m => m.TimeSlot, new { @class = "form-control rounded-pill", placeholder = "VD: 10:00-11:00" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Giá (VNĐ)</label>
+                @Html.TextBoxFor(m => m.Price, new { @class = "form-control rounded-pill", type = "decimal", id = "Price" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Trạng thái</label>
+                @Html.DropDownListFor(m => m.Status,
+                    new SelectList(new[] { "Scheduled", "Rescheduled", "Examined", "Cancelled" }),
+                    new { @class = "form-select rounded-pill" })
+            </div>
+
+            <div class="col-12">
+                <label class="form-label fw-semibold">Ghi chú</label>
+                @Html.TextAreaFor(m => m.Note, 3, 50, new { @class = "form-control rounded-3", placeholder = "Nhập ghi chú..." })
+            </div>
+
+            <div class="col-12 text-center mt-4">
+                <button type="submit" class="btn btn-warning btn-lg rounded-pill px-4 py-2 fw-semibold">
+                    <i class="fa-solid fa-save me-1"></i>Lưu thay đổi
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-2 ms-2 fw-semibold">
+                    <i class="fa-solid fa-times me-1"></i>Hủy
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#ServiceID').change(function () {
+                var serviceId = $(this).val();
+                if (serviceId) {
+                    $.getJSON('/Reception/GetServiceFee', { serviceId: serviceId }, function (data) {
+                        if (data && data.fee) {
+                            $('#Price').val(data.fee);
+                        }
+                    });
+                } else {
+                    $('#Price').val('');
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,214 @@
+﻿@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Phòng khám tư nhân GITCHEE</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link href="~/Content/site.css" rel="stylesheet" />
+    <link href="~/Content/clinic-theme.css" rel="stylesheet" />
+    @RenderSection("Styles", required: false)
+
+    <style>
+        body {
+            background-color: #b7eef7;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .navbar-dark .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+
+            .navbar-dark .nav-link:hover {
+                color: #e9ecef !important;
+            }
+
+        .btn-outline-light:hover {
+            background-color: white;
+            color: #0056b3 !important;
+        }
+
+        .footer {
+            background: #343a40;
+            color: white;
+            padding: 40px 0;
+        }
+
+            .footer h5 {
+                color: #007bff;
+                margin-bottom: 20px;
+            }
+
+            .footer a {
+                color: #adb5bd;
+                text-decoration: none;
+            }
+
+                .footer a:hover {
+                    color: white;
+                }
+
+        .social-icons a {
+            color: #007bff;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+            .social-icons a:hover {
+                color: white;
+            }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header bg-primary text-white py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <a class="navbar-brand text-white fw-bold fs-4 text-decoration-none" @*href="@Url.Action("Index","Home")*@">
+                    <i class="fa-solid fa-hospital me-2"></i>GITCHEE
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ✅ Navbar giữ thiết kế cũ, thêm chức năng role -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: #0056b3;">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+
+                    @*<li class="nav-item">
+            <a class="nav-link" href="@Url.Action("Index", "Home")">Trang chủ</a>
+        </li>*@
+
+                    @* ✅ Role-based navigation *@
+                    @{
+                        var role = Session["RoleName"] as string;
+                        var username = Session["Username"] as string;
+                    }
+
+                    @if (!string.IsNullOrEmpty(role))
+                    {
+                        if (role == "Receptionist")
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Reception")">Lễ tân</a></li>
+                        }
+                        else if (role == "Doctor")
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Doctor")">Bác sĩ</a></li>
+                        }
+                        else if (role == "Admin")
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Admin")">Quản trị</a></li>
+                        }
+                        else if (role == "Patient")
+                        {
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home")">Trang Chủ</a></li>
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Booking")">Đặt lịch</a></li>
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","PatientAppointments")">Lịch của tôi</a></li>
+                            <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Profile")">Hồ sơ cá nhân</a></li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home")">Trang Chủ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Booking")">Đặt lịch</a></li>
+                    }
+                </ul>
+
+                <!-- ✅ Khu vực login/logout -->
+                <div class="d-flex align-items-center gap-2">
+                    @if (!string.IsNullOrEmpty(username))
+                    {
+                        <span class="text-white me-2">Xin chào, @username</span>
+
+                        using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-light btn-sm rounded-pill">Đăng xuất</button>
+                        }
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-light btn-sm rounded-pill" href="@Url.Action("Login","Account")">Đăng nhập</a>
+                        <a class="btn btn-light btn-sm rounded-pill text-primary" href="@Url.Action("Register","Account")">Đăng ký</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nội dung trang -->
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>GITCHEE</h5>
+                    <p>Phòng khám tư nhân hàng đầu, cung cấp dịch vụ y tế chất lượng cao.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5>Dịch vụ</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="@Url.Action("Index", "Service")">Khám tổng quát</a></li>
+                        <li><a href="@Url.Action("Index", "Service")">Chuyên khoa</a></li>
+                        <li><a href="@Url.Action("Index", "Service")">Tầm soát sức khỏe</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Hỗ trợ</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                        <li><a href="#">Hướng dẫn đặt lịch</a></li>
+                        <li><a href="#">Chính sách hoàn tiền</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Liên hệ</h5>
+                    <p><i class="fa-solid fa-phone me-2"></i>Hotline: 1900-xxxx</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i>Email: info@gitchee.com</p>
+                    <p><i class="fa-solid fa-map-marker-alt me-2"></i>Địa chỉ: TP. Hồ Chí Minh</p>
+                </div>
+            </div>
+            <hr class="my-4" />
+            <div class="d-flex justify-content-between">
+                <p>&copy; @DateTime.Now.Year Phòng khám tư nhân GITCHEE – Hệ thống đặt lịch.</p>
+                <div>
+                    <a href="#" class="me-3">Chính sách bảo mật</a>
+                    <a href="#">Điều khoản sử dụng</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

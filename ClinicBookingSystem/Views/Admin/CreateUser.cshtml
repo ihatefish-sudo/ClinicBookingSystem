@@ -1,0 +1,108 @@
+﻿@model ClinicBookingSystem.ViewModels.Admin.AdminCreateUserVM
+@{
+    ViewBag.Title = "Tạo tài khoản";
+    var roles = (System.Collections.Generic.List<string>)ViewBag.Roles;
+}
+
+<div class="card border-0 shadow rounded-4">
+    <div class="card-body p-4">
+        @using (Html.BeginForm("CreateUser", "Admin", FormMethod.Post, new { @class = "row g-3", role = "form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="col-md-6">
+                @Html.Label("Tên đăng nhập", htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.TextBox("Username", null, new { @class = "form-control rounded-pill", placeholder = "Nhập tên đăng nhập..." })
+                @Html.ValidationMessage("Username", "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="col-md-6">
+                @Html.Label("Họ và tên", htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.TextBox("FullName", null, new { @class = "form-control rounded-pill", placeholder = "Nhập họ và tên..." })
+                @Html.ValidationMessage("FullName", "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control rounded-pill", placeholder = "Nhập email..." })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="col-md-6">
+                @Html.Label("Số điện thoại", htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.TextBox("Phone", null, new { @class = "form-control rounded-pill", placeholder = "Nhập số điện thoại..." })
+                @Html.ValidationMessage("Phone", "", new { @class = "text-danger small" })
+            </div>
+
+            <!-- Ô Mật khẩu có nút con mắt -->
+            <div class="col-md-6 position-relative">
+                @Html.LabelFor(m => m.Password, new { @class = "form-label fw-semibold" })
+                <div class="input-group">
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control rounded-start-pill", id = "PasswordField", placeholder = "Nhập mật khẩu..." })
+                    <button type="button" class="btn btn-outline-secondary rounded-end-pill" id="togglePassword" tabindex="-1">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small" })
+            </div>
+
+            <!-- Ô Xác nhận mật khẩu có nút con mắt riêng -->
+            <div class="col-md-6 position-relative">
+                @Html.Label("Xác nhận mật khẩu", htmlAttributes: new { @class = "form-label fw-semibold" })
+                <div class="input-group">
+                    <input type="password" name="ConfirmPassword" id="ConfirmPasswordField" class="form-control rounded-start-pill" placeholder="Nhập lại mật khẩu..." />
+                    <button type="button" class="btn btn-outline-secondary rounded-end-pill" id="toggleConfirmPassword" tabindex="-1">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                <span class="text-danger small">@ViewBag.PasswordError</span>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Vai trò</label>
+                <select name="RoleName" class="form-select rounded-pill">
+                    <option value="">-- Chọn vai trò --</option>
+                    @foreach (var r in roles)
+                    {
+                        <option value="@r">@r</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 py-2">
+                    <i class="fa-solid fa-save me-1"></i> Tạo
+                </button>
+                <a href="@Url.Action("Users", "Admin")" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-2 ms-2">
+                    <i class="fa-solid fa-times me-1"></i> Hủy
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+
+@section scripts {
+    <script>
+        // Toggle hiện/ẩn mật khẩu chính
+        document.getElementById("togglePassword").addEventListener("click", function () {
+            const pwd = document.getElementById("PasswordField");
+            const icon = this.querySelector("i");
+            const isHidden = pwd.type === "password";
+            pwd.type = isHidden ? "text" : "password";
+            icon.classList.toggle("fa-eye");
+            icon.classList.toggle("fa-eye-slash");
+        });
+
+        // Toggle hiện/ẩn mật khẩu xác nhận
+        document.getElementById("toggleConfirmPassword").addEventListener("click", function () {
+            const pwd = document.getElementById("ConfirmPasswordField");
+            const icon = this.querySelector("i");
+            const isHidden = pwd.type === "password";
+            pwd.type = isHidden ? "text" : "password";
+            icon.classList.toggle("fa-eye");
+            icon.classList.toggle("fa-eye-slash");
+        });
+    </script>
+}

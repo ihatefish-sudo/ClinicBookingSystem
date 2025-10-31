@@ -1,0 +1,104 @@
+﻿@* KHÔNG cần @using Microsoft.AspNet.Identity nữa *@
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="@Url.Action("Index","Home")">
+            <i class="fa-solid fa-stethoscope me-2"></i>Phòng khám tư nhân GITCHEE
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="mainNav" class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index","Home")">Trang chủ</a>
+                </li>
+
+                @* Hiện menu theo Role khi đã đăng nhập *@
+                @{
+                    var role = Session["RoleName"] as string;
+                    var username = Session["Username"] as string;
+                }
+
+                @if (!string.IsNullOrEmpty(role))
+                {
+                    if (role == "Receptionist")
+                    {
+                        <li class="nav-item"><a class="nav-link text-dark fw-medium" href="@Url.Action("Index","Reception")">Lễ tân</a></li>
+                    }
+                    else if (role == "Doctor")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium" href="@Url.Action("Dashboard", "Doctor")">Doctor Dashboard</a>
+                        </li>
+                        @*<li class="nav-item"><a class="nav-link" href="@Url.Action("PatientInfo","Doctor")">Danh sách bệnh nhân</a></li>*@
+                    }
+                    else if (role == "Admin")
+                    {
+                        <li class="nav-item"><a class="nav-link text-dark fw-medium" href="@Url.Action("Index","Admin")">Quản trị</a></li>
+                    }
+                    else if (role == "Patient")
+                    {
+                        <li class="nav-item"><a class="nav-link text-dark fw-medium" href="@Url.Action("Index","Booking")">Đặt lịch</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark fw-medium" href="@Url.Action("Index","PatientAppointments")">Lịch của tôi</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "Profile")">Hồ sơ cá nhân</a></li>
+                    }
+                }
+
+
+            <div class="d-flex gap-2 align-items-center">
+                @if (!string.IsNullOrEmpty(username))
+                {
+                    <span class="navbar-text text-dark fw-medium me-3">Xin chào, @username</span>
+
+                    @* Nút đổi mật khẩu (ẩn với Admin) *@
+
+                    @* Form logout *@
+                    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "d-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-danger rounded-pill">Đăng xuất</button>
+                    }
+                }
+                else
+                {
+                    <a class="btn btn-outline-primary rounded-pill" href="@Url.Action("Login","Account")">Đăng nhập</a>
+                    <a class="btn btn-primary rounded-pill" href="@Url.Action("Register","Account")">Đăng ký</a>
+                    @*<a class="btn btn-success" href="@Url.Action("Index","Booking")">Đặt lịch ngay</a>*@
+                }
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .navbar-brand:hover {
+        color: #0056b3 !important;
+    }
+
+    .nav-link:hover {
+        color: #007bff !important;
+    }
+
+    .form-control:focus {
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        border-color: #007bff;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: white;
+    }
+</style>

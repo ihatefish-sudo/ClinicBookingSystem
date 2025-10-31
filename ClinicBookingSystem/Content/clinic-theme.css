@@ -1,0 +1,44 @@
+﻿/* clinic-theme.css */
+/* Theme màu xanh - y tế cho giao diện phòng khám */
+
+:root {
+    --primary: #0d6efd; /* Màu xanh chủ đạo (Bootstrap primary) */
+    --brand-green: #06b48a; /* Xanh ngọc phụ */
+}
+
+/* Hero background gradient */
+.hero-illustration {
+    background: radial-gradient( 1200px 600px at 100% 0, rgba(13, 110, 253, 0.08), transparent 70% );
+}
+
+/* Logo icon có bóng */
+.navbar-brand i {
+    filter: drop-shadow(0 2px 2px rgba(13, 110, 253, 0.2));
+}
+
+/* Card bo góc mềm hơn */
+.card {
+    border-radius: 16px;
+}
+
+/* Nút bo tròn nhiều hơn */
+.btn-primary {
+    border-radius: 12px;
+}
+
+/* Các input trong form đặt lịch */
+#booking-widget .form-select,
+#booking-widget .form-control {
+    border-radius: 12px;
+}
+
+/* Badge nhỏ gọn cho trạng thái lịch hẹn */
+.badge-availability {
+    font-size: 0.8rem;
+}
+
+/* Hình avatar bác sĩ */
+.doctor-card img {
+    object-fit: cover;
+    height: 160px;
+}

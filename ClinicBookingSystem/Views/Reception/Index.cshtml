@@ -1,0 +1,162 @@
+﻿@model IEnumerable<ClinicBookingSystem.ViewModels.Reception.AppointmentRowVM>
+
+@{
+    ViewBag.Title = "Quản lý lịch hẹn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var filter = (ClinicBookingSystem.ViewModels.Reception.AppointmentFilterVM)ViewBag.Filter;
+
+    // Badge màu theo trạng thái
+    Func<string, string> badge = s =>
+    {
+        switch ((s ?? "").Trim())
+        {
+            case "Scheduled": return "info";
+            case "Confirmed": return "primary";
+            case "Examined": return "success";
+            case "Rescheduled": return "warning";
+            case "Cancelled": return "danger";
+            default: return "secondary";
+        }
+    };
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4 text-primary">🗓️ Quản lý lịch hẹn</h2>
+
+    <!-- Bộ lọc nâng cao -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+            <h5 class="card-title fw-bold text-dark mb-4">
+                <i class="fa-solid fa-filter text-primary me-2"></i>Bộ lọc
+            </h5>
+            @using (Html.BeginForm("Index", "Reception", FormMethod.Get, new { @class = "row g-3 align-items-end" }))
+            {
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Bác sĩ</label>
+                    @Html.DropDownList("doctorId", filter.Doctors, "-- Tất cả bác sĩ --", new { @class = "form-select rounded-pill" })
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Ngày</label>
+                    <input type="date" name="date" class="form-control rounded-pill"
+                           value="@(filter.Date.HasValue ? filter.Date.Value.ToString("yyyy-MM-dd") : DateTime.Today.ToString("yyyy-MM-dd"))" />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Trạng thái</label>
+                    <select name="status" class="form-select rounded-pill">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var s in new[] { "Scheduled", "Confirmed", "Examined", "Rescheduled", "Cancelled" })
+                        {
+                            <option value="@s" @(filter.Status == s ? "selected" : "")>@s</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-primary rounded-pill fw-semibold">
+                        <i class="fa-solid fa-search me-1"></i>Lọc
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Nút thao tác -->
+    <div class="mb-4">
+        <a href="@Url.Action("Index", "Booking")" class="btn btn-success btn-lg rounded-pill px-4 py-2 fw-semibold">
+            <i class="fa-solid fa-plus me-1"></i>Tạo lịch hẹn
+        </a>
+        <a href="@Url.Action("Patients", "Reception")" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-2 ms-2 fw-semibold">
+            <i class="fa-solid fa-user-injured me-1"></i>Hồ sơ bệnh nhân
+        </a>
+    </div>
+
+    <!-- Thông báo -->
+    @if (TempData["ok"] != null)
+    {
+        <div class="alert alert-success rounded-3">@TempData["ok"]</div>
+    }
+    @if (TempData["err"] != null)
+    {
+        <div class="alert alert-warning rounded-3">@TempData["err"]</div>
+    }
+
+    <!-- Hiển thị bảng lịch hẹn -->
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center rounded-3">
+            <i class="fa-solid fa-info-circle me-2"></i>Không có lịch hẹn nào phù hợp bộ lọc.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle shadow-sm border rounded-4">
+                <thead class="table-primary">
+                    <tr>
+                        <th class="fw-semibold"><i class="fa-solid fa-user-doctor me-1"></i>Bác sĩ</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-user me-1"></i>Bệnh nhân</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-calendar-day me-1"></i>Ngày</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-clock me-1"></i>Khung giờ</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-money-bill-wave me-1"></i>Phí</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-info-circle me-1"></i>Trạng thái</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-sticky-note me-1"></i>Ghi chú</th>
+                        <th class="fw-semibold" style="width:230px"><i class="fa-solid fa-cogs me-1"></i>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var x in Model)
+                    {
+                        <tr>
+                            <td>@x.DoctorName</td>
+                            <td>@x.PatientName</td>
+                            <td>@x.AppointmentDate.ToString("dd/MM/yyyy")</td>
+                            <td>@x.TimeSlot</td>
+                            <td>@x.Price.ToString("N0") đ</td>
+                            <td>
+                                <span class="badge bg-@badge(x.Status) rounded-pill">@x.Status</span>
+                            </td>
+                            <td>@x.Note</td>
+                            <td>
+                                <a class="btn btn-sm btn-outline-primary rounded-pill" href="@Url.Action("Edit", "Reception", new { id = x.Id })">
+                                    <i class="fa-solid fa-pen me-1"></i>Sửa
+                                </a>
+
+                                @if (!string.Equals(x.Status, "Cancelled", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    using (Html.BeginForm("Cancel", "Reception", FormMethod.Post, new { onsubmit = "return confirm('Bạn có chắc muốn hủy lịch này?');", @class = "d-inline" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        @Html.Hidden("id", x.Id)
+                                        <button type="submit" class="btn btn-sm btn-warning rounded-pill ms-1">
+                                            <i class="fa-solid fa-ban me-1"></i>Hủy
+                                        </button>
+                                    }
+                                }
+
+                                <a href="@Url.Action("Delete", "Reception", new { id = x.Id })"
+                                   class="btn btn-sm btn-outline-danger rounded-pill ms-1">
+                                    <i class="fa-solid fa-trash me-1"></i>Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+
+@section Styles {
+    <style>
+        .table th, .table td {
+            vertical-align: middle;
+        }
+
+        .btn {
+            font-size: 0.9rem;
+        }
+    </style>
+}

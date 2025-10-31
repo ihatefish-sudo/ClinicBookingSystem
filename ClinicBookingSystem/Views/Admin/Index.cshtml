@@ -1,0 +1,56 @@
+﻿@{
+    ViewBag.Title = "Bảng điều khiển Quản trị";
+}
+<h2 class="h4 fw-bold mb-3">Bảng điều khiển Quản trị</h2>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h5 class="card-title fw-bold text-dark mb-4">Tổng quan nhanh</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-4 bg-light rounded-3 text-center">
+                            <i class="fa-solid fa-users fa-2x text-primary mb-2"></i>
+                            <div class="text-secondary small">Số người dùng</div>
+                            <div class="fs-3 fw-bold text-primary">@ViewBag.UsersCount</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-light rounded-3 text-center">
+                            <i class="fa-solid fa-user-shield fa-2x text-primary mb-2"></i>
+                            <div class="text-secondary small">Số vai trò</div>
+                            <div class="fs-3 fw-bold text-primary">@ViewBag.RolesCount</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-light rounded-3 text-center">
+                            <i class="fa-solid fa-calendar-day fa-2x text-primary mb-2"></i>
+                            <div class="text-secondary small">Hôm nay</div>
+                            <div class="fs-6 text-primary fw-medium">Xem báo cáo →</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-3 flex-wrap">
+                    <a class="btn btn-primary btn-lg px-4 py-2 rounded-pill" href="@Url.Action("Users","Admin")"><i class="fa-solid fa-users me-2"></i> Quản lý người dùng</a>
+                    <a class="btn btn-outline-primary btn-lg px-4 py-2 rounded-pill" href="@Url.Action("Reports","Admin")"><i class="fa-solid fa-chart-line me-2"></i> Báo cáo</a>
+                    <a class="btn btn-outline-primary btn-lg px-4 py-2 rounded-pill" href="@Url.Action("Promotions","Admin")"><i class="fa-solid fa-tags me-2"></i> Khuyến mãi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow rounded-4">
+            <div class="card-body p-4">
+                <h5 class="card-title fw-bold text-dark mb-4">Gợi ý</h5>
+                <ul class="small text-secondary list-unstyled">
+                    <li class="mb-2"><i class="fa-solid fa-lightbulb text-warning me-2"></i>Tạo tài khoản bác sĩ/lễ tân và gán vai trò tương ứng.</li>
+                    <li class="mb-2"><i class="fa-solid fa-percent text-warning me-2"></i>Thiết lập mã khuyến mãi trong Promotions.</li>
+                    <li><i class="fa-solid fa-eye text-warning me-2"></i>Xem báo cáo.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,448 @@
+﻿@model ClinicBookingSystem.ViewModels.Patient.BookingViewModel
+@{
+    ViewBag.Title = "Đặt lịch khám";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn-primary {
+        background-color: #007bff !important;
+        color: white !important;
+    }
+
+    #priceDisplay {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #dc3545;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow-lg p-4 rounded-4 border-0">
+        <h2 class="text-center mb-4 text-primary fw-bold">🩺 Đặt Lịch Khám Bệnh</h2>
+
+        <!-- Hiển thị thông báo -->
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success text-center rounded-3">@TempData["success"]</div>
+        }
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger text-center rounded-3">@TempData["error"]</div>
+        }
+
+        @using (Html.BeginForm("Index", "Booking", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+                <!-- Họ tên -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Họ và tên</label>
+                    @Html.TextBoxFor(m => m.FullName, new { @class = "form-control rounded-pill", placeholder = "Nhập họ tên" })
+                </div>
+
+                <!-- Số điện thoại -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Số điện thoại</label>
+                    @Html.TextBoxFor(m => m.Phone, new { @class = "form-control rounded-pill", placeholder = "Nhập số điện thoại" })
+                </div>
+
+                <!-- Bác sĩ -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Bác sĩ</label>
+                    @Html.DropDownListFor(m => m.DoctorId,
+                        (IEnumerable<SelectListItem>)ViewBag.Doctors,
+                        "-- Chọn bác sĩ --",
+                        new { @class = "form-select rounded-pill", id = "doctorSelect" })
+                </div>
+
+                <!-- Dịch vụ -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Dịch vụ</label>
+                    @Html.DropDownListFor(m => m.ServiceId,
+                        (IEnumerable<SelectListItem>)ViewBag.Services,
+                        "-- Chọn dịch vụ --",
+                        new { @class = "form-select rounded-pill", id = "serviceSelect" })
+                </div>
+
+                <!-- Ngày sinh -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Ngày sinh</label>
+                    @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}",
+                        new { @class = "form-control rounded-pill", type = "date", placeholder = "Chọn ngày sinh" })
+                    @Html.ValidationMessageFor(m => m.DateOfBirth, "", new { @class = "text-danger small" })
+                </div>
+
+                <!-- Giới tính -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Giới tính</label>
+                    @Html.DropDownListFor(m => m.Gender, new SelectList(new[]
+                    {
+                        new { Value = "Nam", Text = "Nam" },
+                        new { Value = "Nữ", Text = "Nữ" },
+                        new { Value = "Khác", Text = "Khác" }
+                    }, "Value", "Text"), "-- Chọn giới tính --", new { @class = "form-select rounded-pill" })
+                </div>
+
+                <!-- Ngày hẹn -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Ngày hẹn</label>
+                    @Html.TextBoxFor(m => m.AppointmentDate, "{0:yyyy-MM-dd}",
+                        new { @class = "form-control rounded-pill", type = "date", id = "appointmentDate" })
+                </div>
+
+                <!-- Địa chỉ -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Địa chỉ</label>
+                    @Html.TextBoxFor(m => m.Address, new { @class = "form-control rounded-pill", placeholder = "Nhập địa chỉ" })
+                </div>
+
+                <!-- Chọn khung giờ -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Chọn khung giờ</label>
+                    <p class="text-muted mt-1">⚠️ Các khung giờ màu xám là đã được đặt.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var slot in new[]
+                        {
+                            "07:00-08:00", "08:00-09:00", "09:00-10:00",
+                            "10:00-11:00", "13:00-14:00", "14:00-15:00", "15:00-16:00"
+                        })
+                        {
+                            <button type="button" class="btn btn-outline-secondary time-slot rounded-pill" data-slot="@slot">@slot</button>
+                        }
+                    </div>
+                    <input type="hidden" id="selectedSlot" name="TimeSlot" />
+                </div>
+
+                <!-- Ghi chú -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Ghi chú (tuỳ chọn)</label>
+                    @Html.TextAreaFor(m => m.Notes, 3, 50, new { @class = "form-control rounded-3", placeholder = "Ghi chú thêm (nếu có)" })
+                </div>
+
+                <!-- Mã giảm giá -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Mã giảm giá</label>
+                    <div class="input-group">
+                        <input type="text" id="PromoCode" name="PromoCode" class="form-control rounded-pill" placeholder="Nhập mã giảm giá..." />
+                        <button type="button" id="btnCheckPromo" class="btn btn-outline-success rounded-pill">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </button>
+                    </div>
+                    <small id="promoMsg" class="text-muted"></small>
+                </div>
+
+                <!-- Hiển thị giá -->
+                <div class="col-md-6 text-end align-self-end">
+                    <div>Giá dịch vụ hiện tại:</div>
+                    <div id="priceDisplay">0 đ</div>
+                    <input type="hidden" id="FinalPrice" name="Price" />
+                </div>
+
+                <!-- Nút đặt lịch -->
+                <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 py-2 rounded-pill fw-semibold">
+                        <i class="fa-solid fa-calendar-check me-2"></i>Đặt lịch ngay
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+$(function () {
+    let currentPrice = 0;
+    let discountPercent = 0;
+    // ==========================
+    // ⚙️ VALIDATION NGÀY SINH & NGÀY HẸN
+    // ==========================
+    $("form").on("submit", function (e) {
+        const dobStr = $("#DateOfBirth").val();
+        const apptStr = $("#appointmentDate").val();
+        const today = new Date();
+        let isValid = true;
+
+        // ⚙️ Kiểm tra ngày sinh
+        if (dobStr) {
+            const dob = new Date(dobStr);
+            const minAllowed = new Date();
+            minAllowed.setFullYear(minAllowed.getFullYear() - 2); // phải nhỏ hơn ngày hiện tại 2 năm
+
+            if (dob > minAllowed) {
+                alert("❌ Ngày sinh phải cách hiện tại ít nhất 2 năm!");
+                isValid = false;
+            }
+        }
+
+        // ⚙️ Kiểm tra ngày hẹn
+        if (apptStr) {
+            const appt = new Date(apptStr);
+            const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate()); // hôm nay
+            const maxDate = new Date(today);
+            maxDate.setDate(maxDate.getDate() + 14); // tối đa 2 tuần
+
+            if (appt <= minDate) {
+                alert("❌ Ngày hẹn phải sau ngày hôm nay!");
+                isValid = false;
+            } else if (appt > maxDate) {
+                alert("❌ Ngày hẹn không được quá 2 tuần kể từ hôm nay!");
+                isValid = false;
+            }
+        }
+
+        if (!isValid) {
+            e.preventDefault(); // chặn submit nếu sai
+            return false;
+        }
+    });
+               // ✅ Khi chọn dịch vụ → lấy giá
+        $("#serviceSelect").on("change", function () {
+            const serviceId = $(this).val();
+            const selectedText = $("#serviceSelect option:selected").text();
+            currentServiceName = selectedText;
+
+            if (!serviceId) {
+                // Reset giá nếu chọn lại "-- Chọn dịch vụ --"
+                $("#priceDisplay").text("0 đ");
+                $("#FinalPrice").val(0);
+                discountPercent = 0;
+                $("#promoMsg").text("").removeClass("text-success text-danger");
+                return;
+            }
+
+            $.getJSON("/Booking/GetServicePrice", { serviceId: serviceId })
+                .done(function (data) {
+                    console.log(data);
+                    if (data && data.price) {
+                        currentPrice = data.price;
+                        discountPercent = 0;
+                        updatePriceDisplay();
+                        $("#promoMsg").text("").removeClass("text-success text-danger");
+                    } else {
+                        $("#priceDisplay").text("0 đ");
+                        $("#FinalPrice").val(0);
+                    }
+                });
+        });
+
+
+        // ✅ Khi bấm nút kiểm tra mã giảm giá
+        $("#btnCheckPromo").click(function () {
+            const code = $("#PromoCode").val().trim();
+            const $msg = $("#promoMsg");
+
+            if (!code) {
+                $msg.text("⚠️ Vui lòng nhập mã giảm giá.")
+                    .removeClass("text-success").addClass("text-danger");
+                return;
+            }
+
+            // Gọi API kiểm tra mã
+            $.getJSON("/Booking/CheckPromotionCode", { code: code })
+                .done(function (data) {
+                    console.log("Kết quả API:", data);
+
+                    if (data.valid) {
+                        // ✅ Mã hợp lệ
+                        discountPercent = data.discount || 0;
+                        updatePriceDisplay();
+                        $msg.text(`✅ Mã hợp lệ! Giảm ${discountPercent}%`)
+                            .removeClass("text-danger").addClass("text-success");
+                    } else {
+                        // ❌ Mã không hợp lệ / hết hạn
+                        discountPercent = 0;
+                        updatePriceDisplay();
+                        const message = data.message || "❌ Mã không hợp lệ hoặc đã hết hạn.";
+                        $msg.text(message)
+                            .removeClass("text-success").addClass("text-danger");
+                    }
+                })
+                .fail(function (xhr, status, error) {
+                    console.error("Lỗi AJAX:", status, error);
+                    $msg.text("⚠️ Lỗi khi kiểm tra mã giảm giá.").css("color", "red");
+                });
+        });
+
+        // ✅ Cập nhật hiển thị giá
+        function updatePriceDisplay() {
+            let final = currentPrice;
+            if (discountPercent > 0)
+                final = currentPrice * (1 - discountPercent / 100);
+
+            $("#priceDisplay").text(final.toLocaleString("vi-VN") + " đ");
+            $("#FinalPrice").val(final.toFixed(2));
+        }
+
+        // ✅ Chọn khung giờ
+        $(document).on("click", ".time-slot", function () {
+            $(".time-slot").removeClass("btn-primary").addClass("btn-outline-secondary");
+            $(this).removeClass("btn-outline-secondary").addClass("btn-primary");
+            $("#selectedSlot").val($(this).data("slot"));
+        });
+    });
+    $(function () {
+        let isUpdatingDoctor = false;
+        let isUpdatingService = false;
+
+        // ✅ Lưu lại danh sách đầy đủ ban đầu
+        const allDoctors = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Doctors));
+        const allServices = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Services));
+
+        function populateSelect($select, data, placeholder) {
+            const currentVal = $select.val();
+            $select.empty().append($('<option>').val('').text(placeholder));
+            $.each(data, function (i, item) {
+                $select.append(
+                    $('<option>')
+                        .val(item.Value || item.ServiceID || item.DoctorID)
+                        .text(item.Text || item.ServiceName || item.DoctorName)
+                );
+            });
+            if ($select.find('option[value="' + currentVal + '"]').length) {
+                $select.val(currentVal);
+            }
+        }
+
+        // 🔹 Khi chọn bác sĩ
+        $("#doctorSelect").on("change", function () {
+            if (isUpdatingDoctor) return;
+            const doctorId = $(this).val();
+
+            if (!doctorId) {
+                populateSelect($("#doctorSelect"), allDoctors, "-- Chọn bác sĩ --");
+                populateSelect($("#serviceSelect"), allServices, "-- Chọn dịch vụ --");
+                return;
+            }
+
+            isUpdatingService = true;
+            $.getJSON("/Booking/GetServicesByDoctor", { doctorId: doctorId })
+                .done(function (data) {
+                    console.log(data);
+                    populateSelect($("#serviceSelect"), data, "-- Chọn dịch vụ --");
+                })
+                .always(function () {
+                    setTimeout(() => { isUpdatingService = false; }, 300);
+                });
+        });
+
+        // 🔹 Khi chọn dịch vụ
+        $("#serviceSelect").on("change", function () {
+            if (isUpdatingService) return;
+            const serviceId = $(this).val();
+
+            if (!serviceId) {
+                populateSelect($("#doctorSelect"), allDoctors, "-- Chọn bác sĩ --");
+                populateSelect($("#serviceSelect"), allServices, "-- Chọn dịch vụ --");
+                return;
+            }
+
+            isUpdatingDoctor = true;
+            $.getJSON("/Booking/GetDoctorsByService", { serviceId: serviceId })
+                .done(function (data) {
+                    console.log(data);
+                    populateSelect($("#doctorSelect"), data, "-- Chọn bác sĩ --");
+                })
+                .always(function () {
+                    setTimeout(() => { isUpdatingDoctor = false; }, 300);
+                });
+        });
+    });
+    // ✅ Khi chọn dịch vụ → lấy giá
+    $("#serviceSelect").on("change", function () {
+        const serviceId = $(this).val();
+        if (!serviceId) {
+            $("#priceDisplay").text("0 đ");
+            $("#FinalPrice").val(0);
+            discountPercent = 0;
+            $("#promoMsg").text("").removeClass("text-success text-danger");
+            return;
+        }
+
+        $.getJSON("/Booking/GetServicePrice", { serviceId })
+            .done(function (data) {
+                if (data && data.price) {
+                    currentPrice = data.price;
+                    discountPercent = 0;
+                    updatePriceDisplay();
+                    $("#promoMsg").text("").removeClass("text-success text-danger");
+                }
+            });
+    });
+
+    // ✅ Kiểm tra mã giảm giá
+    $("#btnCheckPromo").click(function () {
+        const code = $("#PromoCode").val().trim();
+        const $msg = $("#promoMsg");
+        if (!code) {
+            $msg.text("⚠️ Vui lòng nhập mã giảm giá.")
+                .removeClass("text-success").addClass("text-danger");
+            return;
+        }
+
+        $.getJSON("/Booking/CheckPromotionCode", { code })
+            .done(function (data) {
+                if (data.valid) {
+                    discountPercent = data.discount || 0;
+                    updatePriceDisplay();
+                    $msg.text(`✅ Mã hợp lệ! Giảm ${discountPercent}%`)
+                        .removeClass("text-danger").addClass("text-success");
+                } else {
+                    discountPercent = 0;
+                    updatePriceDisplay();
+                    $msg.text(data.message || "❌ Mã không hợp lệ hoặc đã hết hạn.")
+                        .removeClass("text-success").addClass("text-danger");
+                }
+            })
+            .fail(() => $msg.text("⚠️ Lỗi khi kiểm tra mã giảm giá.").css("color", "red"));
+    });
+
+    function updatePriceDisplay() {
+        let final = currentPrice;
+        if (discountPercent > 0)
+            final = currentPrice * (1 - discountPercent / 100);
+        $("#priceDisplay").text(final.toLocaleString("vi-VN") + " đ");
+        $("#FinalPrice").val(final.toFixed(2));
+    }
+
+    // ✅ Chọn khung giờ
+    $(document).on("click", ".time-slot", function () {
+        if ($(this).prop("disabled")) return;
+        $(".time-slot").removeClass("btn-primary").addClass("btn-outline-secondary");
+        $(this).removeClass("btn-outline-secondary").addClass("btn-primary");
+        $("#selectedSlot").val($(this).data("slot"));
+    });
+
+    // ✅ Kiểm tra giờ trống của bác sĩ
+    $("#appointmentDate, #doctorSelect").on("change", function () {
+        const doctorId = $("#doctorSelect").val();
+        const selectedDate = $("#appointmentDate").val();
+        if (!doctorId || !selectedDate) {
+            $(".time-slot").prop("disabled", false)
+                .removeClass("btn-secondary disabled")
+                .addClass("btn-outline-secondary");
+            return;
+        }
+
+        $.getJSON("/Booking/GetUnavailableTimeSlots", { doctorId, date: selectedDate })
+            .done(function (unavailable) {
+                $(".time-slot").each(function () {
+                    const slot = $(this).data("slot");
+                    if (unavailable.includes(slot)) {
+                        $(this).prop("disabled", true)
+                            .removeClass("btn-outline-secondary btn-primary")
+                            .addClass("btn-secondary disabled");
+                    } else {
+                        $(this).prop("disabled", false)
+                            .removeClass("btn-secondary disabled")
+                            .addClass("btn-outline-secondary");
+                    }
+                });
+            })
+            .fail(() => console.error("Không thể tải khung giờ bác sĩ."));
+    });
+    </script>
+    </script>
+}

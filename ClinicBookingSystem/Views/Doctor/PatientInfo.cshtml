@@ -1,0 +1,51 @@
+﻿
+
+
+
+
+
+
+
+
+
+
+@model ClinicBookingSystem.ViewModels.Doctor.DoctorPatientInfoVM
+@{
+    ViewBag.Title = "Thông tin bệnh nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <h3 class="fw-bold mb-3 text-primary">Thông tin bệnh nhân</h3>
+
+    @if (Model != null)
+    {
+        <div class="card shadow-sm p-4">
+            <p><b>Họ tên:</b> @(!string.IsNullOrEmpty(Model.FullName) ? Model.FullName : "Chưa có dữ liệu")</p>
+            <p><b>Email:</b> @(!string.IsNullOrEmpty(Model.Email) ? Model.Email : "Chưa có dữ liệu")</p>
+            <p><b>Số điện thoại:</b> @(!string.IsNullOrEmpty(Model.Phone) ? Model.Phone : "Chưa có dữ liệu")</p>
+            <p><b>Giới tính:</b> @(!string.IsNullOrEmpty(Model.Gender) ? Model.Gender : "Không xác định")</p>
+            <p>
+                <b>Ngày sinh:</b>
+                @(Model.DateOfBirth != DateTime.MinValue
+                    ? Model.DateOfBirth.ToString("dd/MM/yyyy")
+                    : "Chưa cập nhật")
+            </p>
+            <p><b>Địa chỉ:</b> @(!string.IsNullOrEmpty(Model.Address) ? Model.Address : "Chưa có dữ liệu")</p>
+
+            <p><b>Tiểu sử bệnh án:</b></p>
+            <div class="border p-3 bg-light rounded" style="white-space: pre-line">
+                @(!string.IsNullOrEmpty(Model.MedicalHistory) ? Model.MedicalHistory : "Không có ghi chú y tế")
+            </div>
+
+            <a href="@Url.Action("Dashboard", "Doctor")" class="btn btn-secondary mt-3">Quay lại</a>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Không tìm thấy thông tin bệnh nhân.
+        </div>
+        <a href="@Url.Action("Dashboard", "Doctor")" class="btn btn-secondary mt-3">Quay lại</a>
+    }
+</div>

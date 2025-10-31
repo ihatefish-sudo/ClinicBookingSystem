@@ -1,0 +1,200 @@
+﻿@model ClinicBookingSystem.Models.LoginViewModel
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fc;
+        }
+
+        .login-container {
+            display: flex;
+            height: calc(100vh - var(--navbar-height, 60px));
+            margin-top: 0 !important;
+        }
+
+        .login-left {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fc;
+            padding: 40px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 40px;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            height: 45px;
+            font-size: 15px;
+            border-radius: 8px;
+        }
+
+        /* ✅ Thêm phần này cho icon hiện mật khẩu */
+        .password-wrapper {
+            position: relative;
+        }
+
+            .password-wrapper .form-control {
+                padding-right: 45px; /* chừa chỗ cho icon */
+            }
+
+        .toggle-password {
+            position: absolute;
+            top: 70%;
+            right: 12px;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .toggle-password:hover {
+                color: #007bff;
+            }
+
+        .btn-primary {
+            background-color: #2196f3;
+            border: none;
+            font-weight: 600;
+            height: 45px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                background-color: #0d6efd;
+                transform: translateY(-2px);
+            }
+
+        .login-right {
+            flex: 1.2;
+            background: url('/Content/images/banner/banner_7.jpg') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            margin-top: 0 !important;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        @@media (max-width: 992px) {
+            html, body {
+                overflow-y: auto;
+            }
+
+            .login-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .login-right {
+                display: none;
+            }
+        }
+
+        .navbar {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+    </style>
+}
+
+<div class="login-container">
+    <!-- LEFT SIDE -->
+    <div class="login-left">
+        <div class="login-box">
+            <div class="login-logo">GITCHEE</div>
+            <p class="text-muted mb-4">Vui lòng đăng nhập để tiếp tục</p>
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="mb-3 text-start">
+                    <label for="Username" class="form-label fw-semibold">Tên đăng nhập</label>
+                    @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Nhập tên đăng nhập..." })
+                    @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger small" })
+                </div>
+
+                <!-- ✅ Ô mật khẩu có nút hiện/ẩn -->
+                <div class="mb-3 text-start password-wrapper">
+                    <label for="Password" class="form-label fw-semibold">Mật khẩu</label>
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Nhập mật khẩu...", id = "loginPassword" })
+                    <button type="button" class="toggle-password" data-target="loginPassword">
+                        <i class="fa fa-eye"></i>
+                    </button>
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small" })
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">Đăng nhập</button>
+            }
+        <p class="small text-muted mt-3">
+            Quên mật khẩu?
+            @Html.ActionLink("Lấy lại mật khẩu", "ForgotPassword", "Account")
+        </p>
+            <p class="small text-muted mt-3">
+                Chưa có tài khoản?
+                @Html.ActionLink("Đăng ký ngay", "Register", "Account")
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="login-right"></div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggles = document.querySelectorAll(".toggle-password");
+
+            toggles.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const targetId = this.getAttribute("data-target");
+                    const input = document.getElementById(targetId);
+                    const icon = this.querySelector("i");
+
+                    if (input.type === "password") {
+                        input.type = "text";
+                        icon.classList.remove("fa-eye");
+                        icon.classList.add("fa-eye-slash");
+                    } else {
+                        input.type = "password";
+                        icon.classList.remove("fa-eye-slash");
+                        icon.classList.add("fa-eye");
+                    }
+                });
+            });
+        });
+    </script>
+}

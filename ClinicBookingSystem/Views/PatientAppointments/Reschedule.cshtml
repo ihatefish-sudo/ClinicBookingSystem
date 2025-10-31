@@ -1,0 +1,47 @@
+﻿@{
+    ViewBag.Title = "Dời lịch hẹn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h2 class="text-center text-warning fw-bold mb-4">🔁 Dời Lịch Hẹn</h2>
+
+        @using (Html.BeginForm("RescheduleConfirmed", "PatientAppointments", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("id", (object)ViewBag.AppointmentID)
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Chọn ngày mới</label>
+                    <input type="date" name="newDate" class="form-control" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Chọn khung giờ mới</label>
+                    <select name="newTimeSlot" class="form-select" required>
+                        <option value="">-- Chọn khung giờ --</option>
+                        <option>07:00-08:00</option>
+                        <option>08:00-09:00</option>
+                        <option>09:00-10:00</option>
+                        <option>10:00-11:00</option>
+                        <option>13:00-14:00</option>
+                        <option>14:00-15:00</option>
+                        <option>15:00-16:00</option>
+                    </select>
+                </div>
+
+                <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-warning px-5 py-2 fw-semibold rounded-3">
+                        Xác nhận dời lịch
+                    </button>
+                    <a href="@Url.Action("Index", "PatientAppointments")"
+                       class="btn btn-secondary px-4 py-2 ms-2">
+                        Quay lại
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

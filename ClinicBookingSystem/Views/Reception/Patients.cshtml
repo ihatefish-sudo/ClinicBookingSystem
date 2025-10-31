@@ -1,0 +1,181 @@
+﻿@model IEnumerable<ClinicBookingSystem.ViewModels.Reception.PatientVM>
+@{
+    ViewBag.Title = "Hồ sơ bệnh nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-primary mb-4">📋 Hồ sơ bệnh nhân</h2>
+
+    <!-- Search and Filter -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+            <h5 class="card-title fw-bold text-dark mb-4">
+                <i class="fa-solid fa-search text-primary me-2"></i>Tìm kiếm & Lọc
+            </h5>
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <input type="text" id="searchBox" class="form-control rounded-pill" placeholder="Tìm kiếm theo họ tên, ngày sinh, số điện thoại, địa chỉ, bệnh án..." />
+                </div>
+                <div class="col-md-4">
+                    <select id="genderFilter" class="form-select rounded-pill">
+                        <option value="">-- Tất cả giới tính --</option>
+                        <option value="Nam">Nam</option>
+                        <option value="Nữ">Nữ</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center rounded-3">
+            <i class="fa-solid fa-info-circle me-2"></i>Chưa có bệnh nhân nào trong hệ thống.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle shadow-sm border rounded-4" id="patientTable">
+                <thead class="table-primary">
+                    <tr>
+                        <th class="fw-semibold"><i class="fa-solid fa-user me-1"></i>Họ tên</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-venus-mars me-1"></i>Giới tính</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-birthday-cake me-1"></i>Ngày sinh</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-phone me-1"></i>Số điện thoại</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-map-marker-alt me-1"></i>Địa chỉ</th>
+                        <th class="fw-semibold"><i class="fa-solid fa-notes-medical me-1"></i>Bệnh án</th>
+                        <th class="fw-semibold text-center" style="width: 120px;"><i class="fa-solid fa-cogs me-1"></i>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr id="row-@p.PatientID" class="patient-row"
+                            data-name="@p.FullName.ToLower()"
+                            data-gender="@p.Gender"
+                            data-dob="@(p.DateOfBirth.HasValue ? p.DateOfBirth.Value.ToString("dd/MM/yyyy") : "")"
+                            data-phone="@p.Phone"
+                            data-address="@p.Address"
+                            data-history="@p.MedicalHistory">
+                            <td>@p.FullName</td>
+                            <td>@p.Gender</td>
+                            <td>@(p.DateOfBirth.HasValue ? p.DateOfBirth.Value.ToString("dd/MM/yyyy") : "-")</td>
+                            <td>@p.Phone</td>
+                            <td>@p.Address</td>
+                            <td>
+                                <div id="mh-display-@p.PatientID" class="small text-muted">
+                                    @if (string.IsNullOrWhiteSpace(p.MedicalHistory))
+                                    {
+                                        <i>Chưa có</i>
+                                    }
+                                    else
+                                    {
+                                        @Html.Raw(HttpUtility.HtmlEncode(p.MedicalHistory).Replace("\n", "<br />"))
+                                    }
+                                </div>
+
+                                <!-- Form chỉnh sửa AJAX -->
+                                <form id="mh-form-@p.PatientID" class="d-none">
+                                    <textarea name="medicalHistory" class="form-control form-control-sm mb-2 rounded-3">@p.MedicalHistory</textarea>
+                                    <div class="text-end">
+                                        <button type="button" class="btn btn-sm btn-success rounded-pill" onclick="saveHistory(@p.PatientID)">Lưu</button>
+                                        <button type="button" class="btn btn-sm btn-secondary rounded-pill ms-1" onclick="toggleEdit(@p.PatientID, false)">Hủy</button>
+                                    </div>
+                                </form>
+
+                                <!-- Thông báo kết quả -->
+                                <div id="mh-msg-@p.PatientID" class="small mt-1"></div>
+                            </td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary rounded-pill"
+                                        onclick="toggleEdit(@p.PatientID, true)">
+                                    <i class="fa-solid fa-pen me-1"></i>Sửa
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("Index", "Reception")" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i>Quay lại quản lý lịch hẹn
+        </a>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        // Ẩn/hiện form chỉnh sửa
+        function toggleEdit(id, show) {
+            const form = $("#mh-form-" + id);
+            const display = $("#mh-display-" + id);
+            const msg = $("#mh-msg-" + id);
+            msg.text("");
+
+            if (show) {
+                form.removeClass("d-none");
+                display.addClass("d-none");
+            } else {
+                form.addClass("d-none");
+                display.removeClass("d-none");
+            }
+        }
+
+        // Lưu bệnh án bằng AJAX
+        function saveHistory(id) {
+            const form = $("#mh-form-" + id);
+            const display = $("#mh-display-" + id);
+            const msg = $("#mh-msg-" + id);
+            const newHistory = form.find("textarea[name='medicalHistory']").val();
+
+            msg.html("<span class='text-info'>Đang lưu...</span>");
+
+            $.ajax({
+                url: '@Url.Action("UpdateMedicalHistoryAjax", "Reception")',
+                type: 'POST',
+                data: {
+                    id: id,
+                    medicalHistory: newHistory,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (res) {
+                    if (res.success) {
+                        display.html(res.newText || "<i>Chưa có</i>");
+                        msg.html("<span class='text-success'>✓ Đã lưu thành công</span>");
+                        toggleEdit(id, false);
+                    } else {
+                        msg.html("<span class='text-danger'>⚠ " + res.message + "</span>");
+                    }
+                },
+                error: function () {
+                    msg.html("<span class='text-danger'>Lỗi khi gửi yêu cầu đến máy chủ.</span>");
+                }
+            });
+        }
+
+        // 🔎 Tìm kiếm & lọc
+        $(document).ready(function () {
+            $("#searchBox, #genderFilter").on("input change", function () {
+                const search = $("#searchBox").val().toLowerCase();
+                const gender = $("#genderFilter").val();
+
+                $("#patientTable tbody tr").each(function () {
+                    const row = $(this);
+                    const matchText = (row.data("name") + " " + row.data("dob") + " " + row.data("phone") + " " + row.data("address") + " " + (row.data("history") || "")).toLowerCase();
+                    const matchGender = gender === "" || row.data("gender") === gender;
+
+                    if (matchText.includes(search) && matchGender)
+                        row.show();
+                    else
+                        row.hide();
+                });
+            });
+        });
+    </script>
+}

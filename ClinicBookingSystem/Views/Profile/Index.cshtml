@@ -1,0 +1,74 @@
+﻿@model ClinicBookingSystem.ViewModels.Account.ProfileViewModel
+@{
+    ViewBag.Title = "Hồ sơ cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h2 class="text-center text-primary fw-bold mb-4">
+            👤 Hồ sơ cá nhân
+        </h2>
+
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success text-center rounded-3">@TempData["success"]</div>
+        }
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger text-center rounded-3">@TempData["error"]</div>
+        }
+
+        @using (Html.BeginForm("Index", "Profile", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Tên đăng nhập</label>
+                    @Html.TextBoxFor(m => m.Username, new { @class = "form-control rounded-pill", @readonly = "readonly" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Vai trò</label>
+                    @Html.TextBoxFor(m => m.RoleName, new { @class = "form-control rounded-pill", @readonly = "readonly" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Họ và tên</label>
+                    @Html.TextBoxFor(m => m.FullName, new { @class = "form-control rounded-pill" })
+                    @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Email</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control rounded-pill" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Số điện thoại</label>
+                    @Html.TextBoxFor(m => m.Phone, new { @class = "form-control rounded-pill" })
+                </div>
+
+                <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 py-2 fw-semibold rounded-pill">
+                        <i class="fa-solid fa-save me-1"></i>Lưu thay đổi
+                    </button>
+                </div>
+            </div>
+        }
+
+        <hr class="my-4" />
+        <div class="text-center">
+            <a href="@Url.Action("ChangePassword", "Profile")"
+               class="btn btn-outline-warning btn-lg px-4 py-2 fw-semibold rounded-pill">
+                <i class="fa-solid fa-key me-1"></i>Đổi mật khẩu
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

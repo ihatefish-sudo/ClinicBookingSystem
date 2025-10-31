@@ -1,0 +1,741 @@
+﻿@{ ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";}
+
+<style>
+    body {
+        background-color: #b7eef7;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero-section {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+        border-bottom-left-radius: 60px;
+        border-bottom-right-radius: 60px;
+        border-top-left-radius: 60px;
+        border-top-right-radius: 60px;
+    }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/Content/images/banner/banner_5.jpg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .search-bar {
+        position: relative;
+        background: white;
+        border-radius: 50px;
+        padding: 10px 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            flex: 1;
+        }
+
+        .search-bar button {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            transition: background 0.3s;
+        }
+
+            .search-bar button:hover {
+                background: #0056b3;
+            }
+
+    .section-title {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        overflow: hidden;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .doctor-card .card-img-top {
+        border-radius: 50%;
+        width: 120px;
+        height: 120px;
+        margin: 20px auto 0;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 50px;
+        height: 50px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .carousel-control-prev {
+        left: -60px;
+    }
+
+    .carousel-control-next {
+        right: -60px;
+    }
+
+    .faq-section {
+        background: white;
+        padding: 60px 0;
+        border-radius: 15px;
+        margin: 40px 0;
+    }
+
+    .accordion-button {
+        background: #f8f9fa;
+        border: none;
+        font-weight: 600;
+    }
+
+        .accordion-button:not(.collapsed) {
+            background: #007bff;
+            color: white;
+        }
+
+    .btn-primary {
+        background: #007bff;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 20px;
+    }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+    .faq-section .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .accordion-button {
+        font-weight: 500;
+    }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        display: none; /* Ẩn mặc định */
+        background-color: #007bff;
+        color: white;
+        border: none;
+        outline: none;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        z-index: 9999;
+    }
+
+        #backToTopBtn:hover {   
+            background-color: #0056b3;
+            transform: translateY(-3px);
+        }
+    .suggestion-box {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        margin-top: 5px;
+        z-index: 9999;
+        display: none;
+        overflow: hidden;
+    }
+
+    .suggestion-item {
+        padding: 10px 15px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+        .suggestion-item:hover,
+        .suggestion-item.active {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .suggestion-item small {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+    .search-bar {
+        position: relative;
+    }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            flex: 1;
+            border-radius: 50px;
+        }
+</style>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content">
+                <h1 class="display-4 fw-bold mb-4">Kết nối Người Dân với Cơ sở & Dịch vụ Y tế hàng đầu</h1>
+                <form class="search-bar d-flex mb-4 position-relative" method="get" action="@Url.Action("Index", "Search")">
+                    <input type="text"
+                           class="form-control"
+                           id="searchInput"
+                           placeholder="🔍 Tìm kiếm dịch vụ, bác sĩ..."
+                           name="keyword"
+                           autocomplete="off"
+                           required />
+
+                    <button type="submit" class="btn">Tìm kiếm</button>
+
+                    <!-- Gợi ý tìm kiếm -->
+                    <div id="suggestionBox" class="suggestion-box"></div>
+                </form>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Đặt khám nhanh - Lấy số thứ tự trực tuyến - Tư vấn sức khỏe từ xa</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Đặt khám theo giờ - Đặt càng sớm để có số thứ tự thấp nhất</li>
+                    <li><i class="fa-solid fa-check text-success me-2"></i>Được hoàn tiền khi hủy khám - Có cơ hội nhận ưu đãi hoàn tiền</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="~/Content/images/banner/banner_6.jpg" alt="Doctor" class="hero-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Services -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-4 text-primary fw-bold">Câu hỏi thường gặp</h2>
+        <div id="serviceCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <img src="~/Content/images/services/1.jpg" class="card-img-top" alt="Đặt khám dạ dày">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title fw-bold">Đặt khám dạ dày</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>200.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Phòng khám đa khoa GITCHEE</p>
+                                    <a href="@Url.Action("Details", "Service", new { id = 1 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <img src="~/Content/images/services/2.jpg" class="card-img-top" alt="Gói khám mắt tổng quát">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title fw-bold">Gói khám mắt tổng quát</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>500.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Phòng khám đa khoa GITCHEE</p>
+                                    <a href="@Url.Action("Details", "Service", new { id = 2 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <img src="~/Content/images/services/3.jpg" class="card-img-top" alt="Gói khám tiểu đường">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title fw-bold">Gói khám tiểu đường</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>720.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Phòng khám đa khoa GITCHEE</p>
+                                    <a href="@Url.Action("Details", "Service", new { id = 3 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <img src="~/Content/images/services/4.jpg" class="card-img-top" alt="STD - AIDS - HIV">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title fw-bold">STD - AIDS - HIV</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>1.494.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Phòng khám đa khoa GITCHEE</p>
+                                    <a href="@Url.Action("Details", "Service", new { id = 4 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <img src="~/Content/images/services/5.jpg" class="card-img-top" alt="Khám sức khỏe xin việc">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title fw-bold">Khám sức khỏe xin việc</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>380.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Phòng khám đa khoa GITCHEE</p>
+                                    <a href="@Url.Action("Details", "Service", new { id = 5 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <img src="~/Content/images/services/6.jpg" class="card-img-top" alt="Tầm soát nguy cơ đột quỵ">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title fw-bold">Tầm soát nguy cơ đột quỵ</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>1.875.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Phòng khám đa khoa GITCHEE</p>
+                                    <a href="@Url.Action("Details", "Service", new { id = 6 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <img src="~/Content/images/services/7.jpg" class="card-img-top" alt="Gói khám phụ khoa">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title fw-bold">Gói khám phụ khoa</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>750.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Phòng khám đa khoa GITCHEE</p>
+                                    <a href="@Url.Action("Details", "Service", new { id = 7 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <img src="~/Content/images/services/8.jpg" class="card-img-top" alt="Tầm soát chức năng gan">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title fw-bold">Tầm soát chức năng gan</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>935.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Phòng khám đa khoa GITCHEE</p>
+                                    <a href="@Url.Action("Details", "Service", new { id = 8 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#serviceCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#serviceCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Doctor Team -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-4 text-primary fw-bold">Câu hỏi thường gặp</h2>
+        <div id="doctorCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="card doctor-card h-100 text-center">
+                                <img src="~/Content/images/doctors/doctor_1.jpg" class="card-img-top" alt="Vũ Thị Hà">
+                                <div class="card-body">
+                                    <p class="text-secondary mb-1">BS.CKI.</p>
+                                    <h5 class="card-title fw-bold">Vũ Thị Hà</h5>
+                                    <p class="text-muted small"><i class="fa-regular fa-eye me-1"></i>Mắt</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>150.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Bác sĩ Chuyên khoa</p>
+                                    <a href="@Url.Action("Details", "Doctor", new { id = 1 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card doctor-card h-100 text-center">
+                                <img src="~/Content/images/doctors/doctor_2.jpg" class="card-img-top" alt="Lê Hoàng Thiên">
+                                <div class="card-body">
+                                    <p class="text-secondary mb-1">ThS.BS.</p>
+                                    <h5 class="card-title fw-bold">Lê Hoàng Thiên</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-stethoscope me-1"></i>Nội tổng quát</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>149.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Bác sĩ Chuyên khoa</p>
+                                    <a href="@Url.Action("Details", "Doctor", new { id = 2 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card doctor-card h-100 text-center">
+                                <img src="~/Content/images/doctors/doctor_3.jpg" class="card-img-top" alt="Đỗ Đăng Khoa">
+                                <div class="card-body">
+                                    <p class="text-secondary mb-1">BS.CKI.</p>
+                                    <h5 class="card-title fw-bold">Đỗ Đăng Khoa</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-heart-pulse me-1"></i>Tim mạch can thiệp</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>200.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Bác sĩ Chuyên khoa</p>
+                                    <a href="@Url.Action("Details", "Doctor", new { id = 3 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card doctor-card h-100 text-center">
+                                <img src="~/Content/images/doctors/doctor_4.jpg" class="card-img-top" alt="Đặng Quốc Bảo">
+                                <div class="card-body">
+                                    <p class="text-secondary mb-1">BS.</p>
+                                    <h5 class="card-title fw-bold">Đặng Quốc Bảo</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-baby me-1"></i>Nhi khoa</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>0đ - 200.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Bác sĩ Chuyên khoa</p>
+                                    <a href="@Url.Action("Details", "Doctor", new { id = 4 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="card doctor-card h-100 text-center">
+                                <img src="~/Content/images/doctors/doctor_5.jpg" class="card-img-top" alt="Nguyễn Hữu Long">
+                                <div class="card-body">
+                                    <p class="text-secondary mb-1">BS.CKI.</p>
+                                    <h5 class="card-title fw-bold">Nguyễn Hữu Long</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-lungs me-1"></i>Hô hấp</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>180.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Bác sĩ Chuyên khoa</p>
+                                    <a href="@Url.Action("Details", "Doctor", new { id = 5 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card doctor-card h-100 text-center">
+                                <img src="~/Content/images/doctors/doctor_6.jpg" class="card-img-top" alt="Phạm Quang Dũng">
+                                <div class="card-body">
+                                    <p class="text-secondary mb-1">ThS.BS.</p>
+                                    <h5 class="card-title fw-bold">Phạm Quang Dũng</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-tooth me-1"></i>Răng - Hàm - Mặt</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>160.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Bác sĩ Chuyên khoa</p>
+                                    <a href="@Url.Action("Details", "Doctor", new { id = 6 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card doctor-card h-100 text-center">
+                                <img src="~/Content/images/doctors/doctor_7.jpg" class="card-img-top" alt="Trần Thị Mai">
+                                <div class="card-body">
+                                    <p class="text-secondary mb-1">BS.CKI.</p>
+                                    <h5 class="card-title fw-bold">Trần Thị Mai</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-venus me-1"></i>Sản phụ khoa</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>190.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Bác sĩ Chuyên khoa</p>
+                                    <a href="@Url.Action("Details", "Doctor", new { id = 7 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card doctor-card h-100 text-center">
+                                <img src="~/Content/images/doctors/doctor_8.jpg" class="card-img-top" alt="Nguyễn Văn Minh">
+                                <div class="card-body">
+                                    <p class="text-secondary mb-1">BS.</p>
+                                    <h5 class="card-title fw-bold">Nguyễn Văn Minh</h5>
+                                    <p class="text-muted small"><i class="fa-solid fa-brain me-1"></i>Thần kinh</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-coins me-1"></i>170.000đ</p>
+                                    <p class="text-muted small"><i class="fa-solid fa-hospital me-1"></i>Bác sĩ Chuyên khoa</p>
+                                    <a href="@Url.Action("Details", "Doctor", new { id = 8 })" class="btn btn-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#doctorCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#doctorCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center mb-4 text-primary fw-bold">Câu hỏi thường gặp</h2>
+
+        <div class="accordion" id="faq">
+            <!-- Câu 1 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true">
+                        Tôi có thể dời/hủy lịch như thế nào?
+                    </button>
+                </h2>
+                <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Sau khi đăng nhập, hãy truy cập mục <strong>"Lịch hẹn của tôi"</strong> để thực hiện thao tác.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 2 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">
+                        Phí dịch vụ được tính như thế nào?
+                    </button>
+                </h2>
+                <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Phí dịch vụ hiển thị trực tiếp trong phần chọn dịch vụ.
+                        Bạn có thể áp dụng <strong>mã giảm giá</strong> nếu có, và giá cuối cùng sẽ được hiển thị trước khi xác nhận đặt lịch.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 3 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">
+                        Làm thế nào để đăng ký tài khoản mới?
+                    </button>
+                </h2>
+                <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Truy cập vào trang <strong>Đăng ký</strong> trên thanh menu, nhập đầy đủ thông tin cá nhân và email của bạn.
+                        Sau khi hoàn tất, bạn sẽ nhận được email xác nhận để kích hoạt tài khoản.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 4 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4">
+                        Tôi quên mật khẩu, phải làm sao?
+                    </button>
+                </h2>
+                <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Tại trang <strong>Đăng nhập</strong>, chọn liên kết <em>“Quên mật khẩu?”</em>.
+                        Nhập địa chỉ email đã đăng ký, hệ thống sẽ gửi hướng dẫn đặt lại mật khẩu mới cho bạn.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 5 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q5">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5">
+                        Làm sao để đặt lịch khám với bác sĩ cụ thể?
+                    </button>
+                </h2>
+                <div id="a5" class="accordion-collapse collapse" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Bạn có thể chọn bác sĩ từ danh sách trong trang <strong>Bác sĩ</strong>.
+                        Sau đó, nhấn nút <strong>“Đặt khám ngay”</strong> để điền thông tin và chọn thời gian phù hợp.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 6 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q6">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a6">
+                        Tôi có thể xem lại lịch hẹn của mình ở đâu?
+                    </button>
+                </h2>
+                <div id="a6" class="accordion-collapse collapse" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Sau khi đăng nhập, hãy vào mục <strong>“Lịch hẹn của tôi”</strong> trong menu người dùng để xem toàn bộ lịch hẹn đã đặt,
+                        bao gồm thông tin bác sĩ, dịch vụ và trạng thái lịch hẹn.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 7 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q7">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a7">
+                        Trang web có hỗ trợ thanh toán trực tuyến không?
+                    </button>
+                </h2>
+                <div id="a7" class="accordion-collapse collapse" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Hiện tại hệ thống hỗ trợ thanh toán trực tiếp tại phòng khám.
+                        Tuy nhiên, tính năng thanh toán trực tuyến sẽ được cập nhật trong các phiên bản sắp tới.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 🔝 Nút trở về đầu trang -->
+    <button id="backToTopBtn" title="Lên đầu trang">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+</section>
+
+
+@section scripts {
+    <!-- Booking & Doctors React components -->
+    <script type="text/babel" src="~/Scripts/booking.jsx"></script>
+    <script type="text/babel" data-presets="env,react" src="~/Scripts/booking.jsx"></script>
+    <script>
+    // Khi người dùng cuộn trang
+    window.onscroll = function () {
+        const btn = document.getElementById("backToTopBtn");
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+    };
+
+    // Khi nhấn nút, cuộn mượt về đầu trang
+    document.getElementById("backToTopBtn").addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+      
+        // Ẩn khi click ra ngoài
+        document.addEventListener("click", function (e) {
+            if (!suggestionBox.contains(e.target) && e.target !== input) {
+                suggestionBox.style.display = "none";
+            }
+        });
+
+        // Điều khiển bằng bàn phím ↑ ↓ và Enter
+        input.addEventListener("keydown", (e) => {
+            const items = document.querySelectorAll(".suggestion-item");
+            if (items.length === 0) return;
+
+            if (e.key === "ArrowDown") {
+                e.preventDefault();
+                selectedIndex = (selectedIndex + 1) % items.length;
+                highlightItem(items);
+            } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+                highlightItem(items);
+            } else if (e.key === "Enter" && selectedIndex >= 0) {
+                e.preventDefault();
+                items[selectedIndex].click();
+            }
+        });
+
+        function highlightItem(items) {
+            items.forEach((item, index) => {
+                item.classList.toggle("active", index === selectedIndex);
+            });
+        }
+        // ================== TÌM KIẾM GỢI Ý AJAX ==================
+        const input = document.getElementById("searchInput");
+        const suggestionBox = document.getElementById("suggestionBox");
+        let suggestions = [];
+        let selectedIndex = -1;
+
+        input.addEventListener("input", async function () {
+            const query = this.value.trim();
+            if (query.length < 2) {
+                suggestionBox.style.display = "none";
+                return;
+            }
+
+            const res = await fetch(`/Search/GetSuggestions?term=${encodeURIComponent(query)}`);
+            const data = await res.json();
+            suggestionBox.innerHTML = "";
+
+            if (data.length === 0) {
+                suggestionBox.innerHTML = "<div class='suggestion-item text-muted'>Không có kết quả phù hợp</div>";
+                suggestionBox.style.display = "block";
+                return;
+            }
+
+            data.forEach(item => {
+                const div = document.createElement("div");
+                div.classList.add("suggestion-item");
+                div.innerHTML = `<strong>${item.Label}</strong><br><small>${item.Type}</small>`;
+                div.addEventListener("click", () => {
+                    window.location.href = item.Link;
+                });
+                suggestionBox.appendChild(div);
+            });
+
+            suggestionBox.style.display = "block";
+        });
+
+        function getIcon(type) {
+            switch (type) {
+                case "Bác sĩ": return "fa-user-doctor";
+                case "Dịch vụ": return "fa-stethoscope";
+                case "Cơ sở y tế": return "fa-hospital";
+                default: return "fa-magnifying-glass";
+            }
+        }
+
+    </script>
+}

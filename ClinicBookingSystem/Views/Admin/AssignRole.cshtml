@@ -1,0 +1,82 @@
+﻿@model ClinicBookingSystem.ViewModels.Admin.AdminAssignRoleVM
+@{
+    ViewBag.Title = "Gán vai trò";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+            <h4 class="fw-bold mb-0">🔑 Gán vai trò cho người dùng</h4>
+        </div>
+
+        <div class="card-body p-4">
+            @if (TempData["error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["error"]</div>
+            }
+            @if (TempData["ok"] != null)
+            {
+                <div class="alert alert-success">@TempData["ok"]</div>
+            }
+
+            <div class="mb-4">
+                <h5 class="fw-semibold mb-1">
+                    👤 @Model.Username
+                </h5>
+                <p class="text-muted mb-0">
+                    <i class="fa-solid fa-envelope"></i> @Model.Email
+                </p>
+            </div>
+
+            @using (Html.BeginForm("AssignRole", "Admin", FormMethod.Post, new { @class = "needs-validation" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.UserID)
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold mb-3">Chọn vai trò mới:</label>
+                    <div class="row">
+                        @foreach (var role in Model.Roles)
+                        {
+                            <div class="col-md-4 mb-2">
+                                <div class="form-check">
+                                    <input type="radio" name="Roles[@Model.Roles.IndexOf(role)].Selected"
+                                           value="true"
+                                           class="form-check-input"
+                                           @(role.Selected ? "checked" : "")
+                                           id="role_@role.Name" />
+                                    <label class="form-check-label fw-medium" for="role_@role.Name">
+                                        @role.Name
+                                    </label>
+                                    <input type="hidden" name="Roles[@Model.Roles.IndexOf(role)].Name" value="@role.Name" />
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary px-5 py-2 rounded-3 fw-semibold">
+                        💾 Lưu thay đổi
+                    </button>
+                    <a href="@Url.Action("Users", "Admin")" class="btn btn-outline-secondary px-4 py-2 rounded-3 ms-2">
+                        ❌ Hủy
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Giữ lại radio chọn duy nhất trong nhóm
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function () {
+                document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                this.checked = true;
+            });
+        });
+    </script>
+}
